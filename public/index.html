@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Богданов Фарит</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',git commit -m "первый коммит"
+        }
+    </script>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="m-0 min-h-screen overflow-hidden">
+    <div class="fixed top-0 left-0 w-full h-full bg-black/40 -z-40"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm">
+            <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-xl shadow-lg overflow-hidden border border-white/20 dark:border-gray-700/50">  
+                <!-- Аватар и кнопка -->
+                <div class="px-4 pt-4 flex items-center justify-between">
+                    <!-- Аватар -->
+                    <div class="relative">
+                        <div class="w-16 h-16 rounded-full border-2 border-white dark:border-gray-800 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-md">
+                            <i class="fas fa-terminal text-white text-xl"></i>
+                        </div>
+                        <div class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-green-500 border border-white dark:border-gray-800"></div>
+                    </div>
+                    <!-- Кнопка темы -->
+                    <button id="themeToggle" class="w-9 h-9 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-sm flex items-center justify-center border border-gray-200/50 dark:border-gray-700/50">
+                        <i id="sunIcon" class="fas fa-sun text-yellow-500 text-sm"></i>
+                        <i id="moonIcon" class="fas fa-moon text-blue-400 text-sm hidden"></i>
+                    </button>
+                </div>
+                <!-- Информация -->
+                <div class="px-4 pt-2 pb-4">
+                    <!-- Имя -->
+                    <div class="mb-4">
+                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">Богданов Фарит</h1>
+                        <p class="text-blue-600 dark:text-blue-400 font-medium text-sm">Senior Frontend Engineer</p>
+                    </div>
+                    <!-- Статистика -->
+                    <div class="flex justify-between mb-4">
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">5+</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Лет</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">42</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Проекта</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">95%</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Успех</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">Уфа</div>
+                            <div class="text-xs text-gray-600 dark:text-gray-400">Город</div>
+                        </div>
+                    </div>                  
+                    <!-- Технологии-->
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Технологии:</h3>
+                        <div class="flex flex-wrap gap-1.5 mb-1.5">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">React</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">TS</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Next.js</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Tailwind</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Node.js</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Gatsby</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Mantine</span>
+                        </div>
+                    </div>
+                    <!-- Экспертиза-->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Tailwind Expert</h4>
+                            <span class="text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded">Премиум</span>
+                        </div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400">
+                            Конфигурация • Плагины • Оптимизация
+                        </div>
+                    </div>
+                    <!-- Проектs-->
+                    <div class="mb-4">
+                        <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Успешные проекты:</h4>
+                        <div class="space-y-2">
+                            <a href="https://www.figma.com/design/KMeWXEzLLOrJZ6F2oh4H6A/ФАСАД?t=UvuS7ZuAQOxQTWk0-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
+                                <div class="font-medium text-gray-900 dark:text-white">Фасад</div>
+                                <div class="text-gray-500 dark:text-gray-400">fasadstyle@gmail.com</div>
+                            </a>
+                            <a href="https://www.figma.com/design/MA8azTmcC3V60IhedDHvOK/MoodyWaltz?t=UvuS7ZuAQOxQTWk0-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
+                                <div class="font-medium text-gray-900 dark:text-white">MoodyWaltz</div>
+                                <div class="text-gray-500 dark:text-gray-400">moodywaltz@gmail.com</div>
+                            </a>
+                            <a href="https://www.figma.com/design/oHUlcbRfozEtpVhmBWrs25/SYNCHRON?node-id=15-308&p=f&t=zKcLrn3JMk3SznVC-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
+                                <div class="font-medium text-gray-900 dark:text-white">SYNCHRON</div>
+                                <div class="text-gray-500 dark:text-gray-400">SYNCHRON22@gmail.com</div>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Кнопки действий в одну строку -->
+                    <div class="flex gap-2">
+                        <button id="contactBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded text-sm font-medium transition">
+                            <i class="fas fa-paper-plane mr-1"></i>Написать
+                        </button>
+                        <button class="flex-1 border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 py-2 rounded text-sm font-medium transition">
+                            <i class="fas fa-briefcase mr-1"></i>Работы
+                        </button>
+                    </div>
+                    <!-- Социальные иконки -->
+                    <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                            @W1sTed1N0neNt1Ty
+                        </a>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('theme')) {
+                localStorage.setItem('theme', 'light');
+                document.documentElement.classList.remove('dark');
+            }
+            
+            const video = document.querySelector('video');
+            video.play().catch(error => {
+                console.log('Видео заблокировано');
+            });
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        document.getElementById('contactBtn').addEventListener('click', function() {
+            const original = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Отправка';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check mr-1"></i>Отправлено';
+                this.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                this.classList.add('bg-green-600', 'hover:bg-green-700');
+                
+                setTimeout(() => {
+                    this.innerHTML = original;
+                    this.disabled = false;
+                    this.classList.remove('bg-green-600', 'hover:bg-green-700');
+                    this.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                }, 1500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+<!-- 06.11.2025-07.11.2025(+-6ч) -->
