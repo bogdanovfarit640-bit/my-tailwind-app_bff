@@ -3,182 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Богданов Фарит</title>
+    <title>Богданов Фарит_1</title>
     <script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        darkMode: 'class',
-    }
-</script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <link href="style.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-enter-active, .cart-leave-active {
+            transition: all 0.3s ease;
+        }
+        .cart-enter-from, .cart-leave-to {
+            transform: translateY(-10px);
+            opacity: 0;
+        }
+    </style>
 </head>
-<body class="m-0 min-h-screen overflow-hidden bg-gray-100 dark:bg-gray-900 transition-colors duration-300">    <div class="fixed top-0 left-0 w-full h-full bg-black/40 -z-40"></div>
-    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
-        <div class="w-full max-w-sm">
-            <div class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl rounded-xl shadow-lg overflow-hidden border border-white/20 dark:border-gray-700/50">  
-                <!-- Аватар и кнопка -->
-                <div class="px-4 pt-4 flex items-center justify-between">
-                    <!-- Аватар -->
-                    <div class="relative">
-                        <div class="w-16 h-16 rounded-full border-2 border-white dark:border-gray-800 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-md">
-                            <i class="fas fa-terminal text-white text-xl"></i>
-                        </div>
-                        <div class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-green-500 border border-white dark:border-gray-800"></div>
-                    </div>
-                    <!-- Кнопка темы -->
-                    <button id="themeToggle" class="w-9 h-9 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-sm flex items-center justify-center border border-gray-200/50 dark:border-gray-700/50">
-                        <i id="sunIcon" class="fas fa-sun text-yellow-500 text-sm"></i>
-                        <i id="moonIcon" class="fas fa-moon text-blue-400 text-sm hidden"></i>
-                    </button>
-                </div>
-                <!-- Информация -->
-                <div class="px-4 pt-2 pb-4">
-                    <!-- Имя -->
-                    <div class="mb-4">
-                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">Богданов Фарит</h1>
-                        <p class="text-blue-600 dark:text-blue-400 font-medium text-sm">Senior Frontend Engineer</p>
-                    </div>
-                    <!-- Статистика -->
-                    <div class="flex justify-between mb-4">
-                        <div class="text-center">
-                            <div class="text-lg font-bold text-gray-900 dark:text-white">5+</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400">Лет</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-lg font-bold text-gray-900 dark:text-white">42</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400">Проекта</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-lg font-bold text-gray-900 dark:text-white">95%</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400">Успех</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-lg font-bold text-gray-900 dark:text-white">Уфа</div>
-                            <div class="text-xs text-gray-600 dark:text-gray-400">Город</div>
-                        </div>
-                    </div>                  
-                    <!-- Технологии-->
-                    <div class="mb-4">
-                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Технологии:</h3>
-                        <div class="flex flex-wrap gap-1.5 mb-1.5">
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">React</span>
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">TS</span>
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Next.js</span>
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Tailwind</span>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Node.js</span>
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Gatsby</span>
-                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs">Mantine</span>
-                        </div>
-                    </div>
-                    <!-- Экспертиза-->
-                    <div class="mb-4">
-                        <div class="flex items-center justify-between mb-2">
-                            <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Tailwind Expert</h4>
-                            <span class="text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 px-2 py-0.5 rounded">Премиум</span>
-                        </div>
-                        <div class="text-xs text-gray-600 dark:text-gray-400">
-                            Конфигурация • Плагины • Оптимизация
-                        </div>
-                    </div>
-                    <!-- Проектs-->
-                    <div class="mb-4">
-                        <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Успешные проекты:</h4>
-                        <div class="space-y-2">
-                            <a href="https://www.figma.com/design/KMeWXEzLLOrJZ6F2oh4H6A/ФАСАД?t=UvuS7ZuAQOxQTWk0-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
-                                <div class="font-medium text-gray-900 dark:text-white">Фасад</div>
-                                <div class="text-gray-500 dark:text-gray-400">fasadstyle@gmail.com</div>
-                            </a>
-                            <a href="https://www.figma.com/design/MA8azTmcC3V60IhedDHvOK/MoodyWaltz?t=UvuS7ZuAQOxQTWk0-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
-                                <div class="font-medium text-gray-900 dark:text-white">MoodyWaltz</div>
-                                <div class="text-gray-500 dark:text-gray-400">moodywaltz@gmail.com</div>
-                            </a>
-                            <a href="https://www.figma.com/design/oHUlcbRfozEtpVhmBWrs25/SYNCHRON?node-id=15-308&p=f&t=zKcLrn3JMk3SznVC-0" target="_blank" class="block p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs hover:shadow-sm transition">
-                                <div class="font-medium text-gray-900 dark:text-white">SYNCHRON</div>
-                                <div class="text-gray-500 dark:text-gray-400">SYNCHRON22@gmail.com</div>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Кнопки действий в одну строку -->
-                    <div class="flex gap-2">
-                        <button id="contactBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded text-sm font-medium transition">
-                            <i class="fas fa-paper-plane mr-1"></i>Написать
-                        </button>
-                        <button class="flex-1 border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 py-2 rounded text-sm font-medium transition">
-                            <i class="fas fa-briefcase mr-1"></i>Работы
-                        </button>
-                    </div>
-                    <!-- Социальные иконки -->
-                    <div class="flex justify-center gap-3 mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
-                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
-                            @W1sTed1N0neNt1Ty
-                        </a>
-                        </a>
+<body class=" min-h-screen">
+    <div id="app" class="container mx-auto px-4 py-8">
+        <!-- Корзина ОКНО -->
+        <div class="sticky top-4 z-50 mb-8">
+            <div v-if="cart.length > 0" class="bg-white rounded-xl shadow-lg border border-gray-200 p-4 md:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        Корзина
+                        <span class="bg-green-500 text-white text-sm px-2 py-1 rounded-full">
+                            {{ totalItems }}
+                        </span>
+                    </h2>
+                    <div class="text-lg font-bold text-gray-900">
+                        Итого: <span class="text-green-500">{{ formatPrice(totalPrice) }}</span>
                     </div>
                 </div>
+                <!-- Список товаров в корзине -->
+                <div class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                    <div v-for="item in cart" :key="item.id" 
+                         class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+                        <div class="flex items-center gap-3">
+                            <img :src="item.image" :alt="item.name" class="w-12 h-12 object-cover rounded-md">
+                            <div>
+                                <h4 class="font-medium text-gray-800">{{ item.name }}</h4>
+                                <p class="text-sm text-gray-500">{{ formatPrice(item.price) }} / шт</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <!-- Уменьшить количество -->
+                            <button @click="decreaseQuantity(item.id)" 
+                                    class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            
+                            <span class="font-bold text-gray-800 min-w-8 text-center">{{ item.quantity }}</span>
+                            <!-- Увеличить количество -->
+                            <button @click="increaseQuantity(item.id)" 
+                                    class="w-8 h-8 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-600 flex items-center justify-center">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                            <!-- Удалить -->
+                            <button @click="removeFromCart(item.id)" 
+                                    class="ml-2 text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            
+                            <span class="font-bold text-gray-900 min-w-20 text-right">
+                                {{ formatPrice(item.price * item.quantity) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            <!-- корзина logo-->
+            <div v-else 
+                 class="bg-white rounded-xl shadow border border-gray-200 p-6 text-center flex justify-center ">
+                 <a href="https://www.figma.com/design/KMeWXEzLLOrJZ6F2oh4H6A/ФАСАД?node-id=95-1094&t=9pLMs6MfdPy6s5Aw-0"><img  src="img/лого2.svg" alt="logo"></a>
             </div>
         </div>
-    </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            if (!localStorage.getItem('theme')) {
-                localStorage.setItem('theme', 'light');
-                document.documentElement.classList.remove('dark');
-            }
-            
-            const video = document.querySelector('video');
-            video.play().catch(error => {
-                console.log('Видео заблокировано');
-            });
-        });
-
-        const themeToggle = document.getElementById('themeToggle');
-        const sunIcon = document.getElementById('sunIcon');
-        const moonIcon = document.getElementById('moonIcon');
-        const htmlElement = document.documentElement;
-
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        if (savedTheme === 'dark') {
-            htmlElement.classList.add('dark');
-            sunIcon.classList.add('hidden');
-            moonIcon.classList.remove('hidden');
-        }
-
-        themeToggle.addEventListener('click', () => {
-            if (htmlElement.classList.contains('dark')) {
-                htmlElement.classList.remove('dark');
-                sunIcon.classList.remove('hidden');
-                moonIcon.classList.add('hidden');
-                localStorage.setItem('theme', 'light');
-            } else {
-                htmlElement.classList.add('dark');
-                sunIcon.classList.add('hidden');
-                moonIcon.classList.remove('hidden');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-
-        document.getElementById('contactBtn').addEventListener('click', function() {
-            const original = this.innerHTML;
-            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Отправка';
-            this.disabled = true;
-            
-            setTimeout(() => {
-                this.innerHTML = '<i class="fas fa-check mr-1"></i>Отправлено';
-                this.classList.remove('bg-blue-600', 'hover:bg-blue-700');
-                this.classList.add('bg-green-600', 'hover:bg-green-700');
+        <!-- Заголовок каталога -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Каталог товаров</h1>
+            <p class="text-gray-900 text-3xl font-bold hover:text-green-500"><a href="https://www.figma.com/design/KMeWXEzLLOrJZ6F2oh4H6A/ФАСАД?node-id=91-459&t=9pLMs6MfdPy6s5Aw-0">ФАСАД</a></p>
+        </div>
+       <!-- Карточки товаров -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div v-for="product in products" :key="product.id" 
+         class=" ">
+        <!-- Изображение товара -->
+        <div class="flex justify-center">
+            <img :src="product.image" :alt="product.name" 
+                 class=" object-cover">
+        </div>
+        <div class="p-4">
+            <!-- Название товара  -->
+            <h3 class="text-lg font-semibold text-gray-900 mb-1 flex justify-center">
+                "{{ product.name }}"
+            </h3>
+            <!-- Описание под названием -->
+            <p class="text-lg font-semibold text-gray-900 mb-1 flex justify-center">
+                {{ product.description }}
+            </p>
+            <!-- Цена -->
+            <div class="mb-4">
+                <span class="text-2xl font-bold text-gray-900 flex justify-center">
+                    {{ formatPrice(product.price) }}
+                </span>
+                <span v-if="product.oldPrice" 
+                      class="text-sm text-gray-400 line-through ml-2">
+                    {{ formatPrice(product.oldPrice) }}
+                </span>
+            </div>
+            <!-- Кнопка добавления в корзину -->
+            <button @click="addToCart(product)" 
+                    :disabled="isInCart(product.id)"
+                    :class="isInCart(product.id) 
+                        ? 'bg-green-100 text-green-700 border-green-300' 
+                        : 'bg-gray-900 hover:bg-black text-white border-gray-900'"
+                    class="w-full py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-2 border">
                 
-                setTimeout(() => {
-                    this.innerHTML = original;
-                    this.disabled = false;
-                    this.classList.remove('bg-green-600', 'hover:bg-green-700');
-                    this.classList.add('bg-blue-600', 'hover:bg-blue-700');
-                }, 1500);
-            }, 1000);
-        });
+                <template v-if="isInCart(product.id)">
+
+                    Добавлено
+                </template>
+                <template v-else>
+
+                    В корзину
+                </template>
+            </button>
+        </div>
+    </div>
+</div>
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        createApp({
+            setup() {
+                // Товары
+                const products = ref([
+    {
+        id: 1,
+        name: 'Моменты свечения',
+        description: 'Толстовка с капюшоном',
+        price: 6990,
+        image: 'img/1.png'
+    },
+    {
+        id: 2,
+        name: 'Моменты свечения',
+        description: 'На молнии капюшоном',
+        price: 7990,
+        image: 'img/2.png'
+    },
+    {
+        id: 3,
+        name: 'Моменты свечения',
+        description: 'С длинным рукавом',
+        price: 4990,
+        image: 'img/3.png'
+    },
+    {
+        id: 4,
+        name: 'ФОТОГРАФ',
+        description: 'Толстовка с капюшоном',
+        price: 6990,
+        image: 'img/4.png'
+    },
+    {
+        id: 5,
+        name: 'ФОТОГРАФ',
+        description: 'На молнии капюшоном',
+        price: 7990,
+        image: 'img/5.png'
+    },
+    {
+        id: 6,
+        name: 'ФОТОГРАФ',
+        description: 'С длинным рукавом',
+        price: 4990,
+        image: 'img/6.png'
+    },
+    {
+        id: 7,
+        name: 'Стикерпак',
+        description: '«Street Icons 2.0»',
+        price: 590,
+        image: 'img/7.png'
+    },
+    {
+        id: 8,
+        name: 'Стикерпак',
+        description: '«Street Icons 1.0»',
+        price: 590,
+        image: 'img/8.png'
+    }
+]);
+
+                // Корзина
+                const cart = ref([]);
+
+                // Добавление товара в корзину
+                const addToCart = (product) => {
+                    const existingItem = cart.value.find(item => item.id === product.id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.value.push({
+                            ...product,
+                            quantity: 1
+                        });
+                    }
+                };
+
+                // Увеличение количества
+                const increaseQuantity = (productId) => {
+                    const item = cart.value.find(item => item.id === productId);
+                    if (item) item.quantity++;
+                };
+
+                // Уменьшение количества
+                const decreaseQuantity = (productId) => {
+                    const item = cart.value.find(item => item.id === productId);
+                    if (item) {
+                        if (item.quantity > 1) {
+                            item.quantity--;
+                        } else {
+                            removeFromCart(productId);
+                        }
+                    }
+                };
+
+                // Удаление товара из корзины
+                const removeFromCart = (productId) => {
+                    cart.value = cart.value.filter(item => item.id !== productId);
+                };
+
+                // Очистка корзины
+                const clearCart = () => {
+                    cart.value = [];
+                };
+
+                // Проверка, есть ли товар в корзине
+                const isInCart = (productId) => {
+                    return cart.value.some(item => item.id === productId);
+                };
+
+                // Общее количество товаров
+                const totalItems = computed(() => {
+                    return cart.value.reduce((sum, item) => sum + item.quantity, 0);
+                });
+
+                // Общая стоимость
+                const totalPrice = computed(() => {
+                    return cart.value.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                });
+
+                // Форматирование цены
+                const formatPrice = (price) => {
+                    return new Intl.NumberFormat('ru-RU', {
+                        style: 'currency',
+                        currency: 'RUB',
+                        minimumFractionDigits: 0
+                    }).format(price);
+                };
+
+                // Склонение слов
+                const declension = (number, titles) => {
+                    const cases = [2, 0, 1, 1, 1, 2];
+                    return titles[
+                        number % 100 > 4 && number % 100 < 20 
+                            ? 2 
+                            : cases[number % 10 < 5 ? number % 10 : 5]
+                    ];
+                };
+
+                // Оформление заказа
+                const checkout = () => {
+                    alert(`Заказ оформлен!\nСумма: ${formatPrice(totalPrice.value)}\nТоваров: ${totalItems.value}`);
+                    clearCart();
+                };
+
+                // Прокрутка к корзине
+                const scrollToTop = () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                // Обработка нажатия Enter (симуляция быстрого добавления)
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && document.activeElement.tagName !== 'BUTTON') {
+                        // Для демо добавляем первый товар
+                        if (products.value.length > 0) {
+                            addToCart(products.value[0]);
+                        }
+                    }
+                });
+
+                return {
+                    products,
+                    cart,
+                    addToCart,
+                    increaseQuantity,
+                    decreaseQuantity,
+                    removeFromCart,
+                    clearCart,
+                    isInCart,
+                    totalItems,
+                    totalPrice,
+                    formatPrice,
+                    declension,
+                    checkout,
+                    scrollToTop
+                };
+            }
+        }).mount('#app');
     </script>
 </body>
 </html>
-<!-- 06.11.2025-07.11.2025(+-6ч) -->

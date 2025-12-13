@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄Богданов Фарит_2</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .slide-fade-enter-active {
+            transition: all 0.3s ease;
+        }
+        .slide-fade-leave-active {
+            transition: all 0.3s ease;
+        }
+        .slide-fade-enter-from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .slide-fade-leave-to {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+        .bounce {
+            animation: bounce 0.5s;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes snow {
+            0% { transform: translateY(-10px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .snowflake {
+            position: fixed;
+            color: white;
+            font-size: 20px;
+            pointer-events: none;
+            animation: snow linear infinite;
+            z-index: -1;
+        }
+        .twinkle {
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-blue-900 via-purple-900 to-red-900 min-h-screen p-4 text-white">
+    <!-- Снежинки -->
+    <div id="snow"></div>
+    <div id="app" class="max-w-md mx-auto relative z-10">
+
+        <!-- Заголовок -->
+        <div class="text-center mb-8 mt-4">
+            <div class="flex justify-center gap-4 mb-2 text-4xl">
+                <span class="twinkle">🎄</span>
+                <span class="twinkle" style="animation-delay: 0.5s">✨</span>
+                <span class="twinkle" style="animation-delay: 1s">🎅</span>
+            </div>
+            <h1 class="text-3xl font-bold mb-2 bg-gradient-to-r from-yellow-300 to-red-400 bg-clip-text text-transparent">
+            Список дел
+            </h1>
+        </div>
+
+        <!-- Форма  -->
+        <div class="flex gap-2 mb-8">
+            <input 
+                v-model="newTask" 
+                @keyup.enter="addTask"
+                placeholder="Что нужно сделать перед НГ?"
+                class="flex-1 p-4 rounded-lg bg-white/10 border-2 border-white/20 
+                       focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-300
+                       placeholder-gray-400"
+            >
+            <button 
+                @click="addTask"
+                class="bg-gradient-to-r from-red-500 to-red-600 text-white p-4 rounded-lg 
+                       hover:from-red-600 hover:to-red-700 transition-all bounce-btn
+                       shadow-lg hover:shadow-xl"
+            >
+                🎁 Добавить
+            </button>
+        </div>
+        <!-- Счетчики -->
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-gradient-to-r from-green-500/30 to-green-600/30 p-4 rounded-xl text-center border border-green-400/30">
+                <div class="text-2xl mb-1">🎄</div>
+                <div class="text-sm text-gray-300">Всего дел</div>
+                <div class="text-2xl font-bold">{{ tasks.length }}</div>
+            </div>
+            <div class="bg-gradient-to-r from-yellow-500/30 to-yellow-600/30 p-4 rounded-xl text-center border border-yellow-400/30">
+                <div class="text-2xl mb-1">✅</div>
+                <div class="text-sm text-gray-300">Выполнено</div>
+                <div class="text-2xl font-bold">{{ completedCount }}</div>
+            </div>
+        </div>
+        <!-- Список задач  -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl shadow-xl p-4 border border-white/20">
+            <div v-if="tasks.length === 0" class="text-center text-gray-300 py-8">
+                <div class="text-5xl mb-4">🎅</div>
+                <p>Пока нет дел. Добавь подготовку к празднику!</p>
+            </div>
+            <transition-group name="slide-fade" tag="div" class="space-y-3">
+                <div v-for="task in tasks" :key="task.id" 
+                     class="flex items-center gap-3 p-4 rounded-lg bg-gradient-to-r from-white/5 to-white/10 
+                            hover:from-white/10 hover:to-white/15 border border-white/10
+                            transition-all duration-300">
+                    <button 
+                        @click="toggleTask(task.id)"
+                        :class="task.completed 
+                            ? 'bg-gradient-to-r from-green-500 to-green-600' 
+                            : 'bg-gradient-to-r from-red-500/50 to-red-600/50'"
+                        class="w-9 h-9 rounded-full flex items-center justify-center 
+                               transition-all duration-300 hover:scale-110"
+                    >
+                        <span class="text-lg">
+                            {{ task.completed ? '🎄' : '⛄' }}
+                        </span>
+                    </button>
+                    
+                    <!-- Текст задачи -->
+                    <span :class="{ 'line-through text-gray-400': task.completed }"
+                          class="flex-1 text-lg">
+                        {{ task.text }}
+                    </span>
+                    
+                    <!-- Кнопка удаления-->
+                    <button 
+                        @click="removeTask(task.id)"
+                        class="text-white hover:text-red-300 transition-all delete-btn
+                               p-2 hover:bg-white/10 rounded-full"
+                        title="Удалить"
+                    >
+                        ❄️
+                    </button>
+                </div>
+            </transition-group>
+        </div>
+        </div>
+        <div class="mt-10 flex justify-center gap-6 text-3xl opacity-50">
+            <span>🎁</span>
+            <span>🕯️</span>
+            <span>🌟</span>
+            <span>🔔</span>
+            <span>🦌</span>
+        </div>
+
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        createApp({
+            setup() {
+                const tasks = ref([
+                    { id: 1, text: 'Купить подарки', completed: false },
+                    { id: 2, text: 'Накрыть праздничный стол', completed: true },
+                    { id: 3, text: 'Украсить ёлку', completed: false },
+                    { id: 4, text: 'Приготовить оливье', completed: false }
+                ]);
+                
+                const newTask = ref('');
+                let nextId = 5;
+
+                const addTask = () => {
+                    if (newTask.value.trim()) {
+                        const btn = document.querySelector('.bounce-btn');
+                        if (btn) {
+                            btn.classList.add('bounce');
+                            setTimeout(() => btn.classList.remove('bounce'), 500);
+                        }
+                        
+                        tasks.value.unshift({
+                            id: nextId++,
+                            text: newTask.value.trim(),
+                            completed: false
+                        });
+                        newTask.value = '';
+                        
+    
+                        playSound('add');
+                    }
+                };
+
+                const removeTask = (id) => {
+                    const btn = event?.target.closest('.delete-btn');
+                    if (btn) {
+                        btn.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            tasks.value = tasks.value.filter(task => task.id !== id);
+                            playSound('remove');
+                        }, 300);
+                    } else {
+                        tasks.value = tasks.value.filter(task => task.id !== id);
+                    }
+                };
+
+                const toggleTask = (id) => {
+                    const task = tasks.value.find(task => task.id === id);
+                    if (task) {
+                        task.completed = !task.completed;
+                        playSound(task.completed ? 'complete' : 'incomplete');
+                    }
+                };
+
+                const clearCompleted = () => {
+                    tasks.value = tasks.value.filter(task => !task.completed);
+                    playSound('clear');
+                };
+
+                const addHolidayTasks = () => {
+                    const holidayTasks = [
+                        'Купить мандарины',
+                        'Написать письмо Деду Морозу',
+                        'Приготовить горячий шоколад',
+                        'Посмотреть "Иронию судьбы"',
+                        'Запустить фейерверк'
+                    ];
+                    
+                    holidayTasks.forEach((taskText, index) => {
+                        setTimeout(() => {
+                            tasks.value.unshift({
+                                id: nextId++,
+                                text: taskText,
+                                completed: false
+                            });
+                        }, index * 100);
+                    });
+                    
+                    playSound('holiday');
+                };
+
+                const completedCount = computed(() => {
+                    return tasks.value.filter(task => task.completed).length;
+                });
+
+                const progressPercentage = computed(() => {
+                    if (tasks.value.length === 0) return 0;
+                    return Math.round((completedCount.value / tasks.value.length) * 100);
+                });
+
+                // Простые звуковые эффекты
+                const playSound = (type) => {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    if (type === 'add') {
+                        // Звон колокольчика
+                        playBellSound(audioContext);
+                    } else if (type === 'complete') {
+                        // Радостный звук
+                        playSuccessSound(audioContext);
+                    }
+                };
+
+                const playBellSound = (audioContext) => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(1200, audioContext.currentTime + 0.1);
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                };
+
+                return {
+                    tasks,
+                    newTask,
+                    addTask,
+                    removeTask,
+                    toggleTask,
+                    clearCompleted,
+                    addHolidayTasks,
+                    completedCount,
+                    progressPercentage
+                };
+            }
+        }).mount('#app');
+
+        // Анимация кнопок удаления
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.delete-btn')) {
+                const btn = e.target.closest('.delete-btn');
+                btn.style.transition = 'transform 0.3s';
+                btn.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 300);
+            }
+        });
+
+        // Снежинки
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snow');
+            const emojis = ['❄️', '✨', '🌟', '💎'];
+            
+            for (let i = 0; i < 30; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                snowflake.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                snowContainer.appendChild(snowflake);
+                
+                // Удаление снежинки после анимации
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 10000);
+            }
+        }
+
+        // Создаем снежинки каждые 10 секунд
+        createSnowflakes();
+        setInterval(createSnowflakes, 10000);
+    </script>
+</body>
+</html>
